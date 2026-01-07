@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nərminimə Özəl 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #ffe6cc);
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #ff4081;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 44px;
+    }
+
+    h2 {
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #ff4081;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #e73370;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      max-width: 650px;
+      margin: 0 auto 40px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    /* Musiqi player */
+    .audio-player {
+      margin-top: 25px;
+    }
+
+    /* Foto qalereya */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+    }
+
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: 0.5s ease;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      background: rgba(255, 64, 129, 0.85);
+      color: white;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      opacity: 0;
+      transition: 0.5s ease;
+      pointer-events: none;
+    }
+
+    .photo:hover .caption {
+      opacity: 1;
+    }
+
+    /* Xəritə */
+    #map {
+      width: 100%;
+      height: 300px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      margin: 20px 0;
+    }
+
+    /* Xatirə dəftəri */
+    .notebook {
+      background: #fff0f5;
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 30px rgba(255, 64, 129, 0.3);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+      position: relative;
+    }
+
+    .notebook h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .notebook p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    /* Mesaj qutusu */
+    .message-box {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .message-box textarea {
+      width: 90%;
+      height: 80px;
+      border-radius: 15px;
+      border: 1px solid #ff4081;
+      padding: 12px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .message-box button {
+      margin-top: 10px;
+      padding: 10px 20px;
+    }
+
+    .messages-list {
+      margin-top: 20px;
+      max-height: 150px;
+      overflow-y: auto;
+      border-top: 1px solid #ff4081;
+      padding-top: 10px;
+      text-align: left;
+    }
+
+    .message-item {
+      background: #ffccd9;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #550032;
+      box-shadow: 0 2px 5px rgba(255, 64, 129, 0.25);
+    }
+
+    /* Ürək yağışı animasiyası */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      animation: floatUp 5s linear forwards;
+      font-size: 24px;
+      color: #ff4081;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-600px) scale(0.5);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .love-ending {
+  position: relative;
+  background: linear-gradient(135deg, #ffb6c1, #ffe6e6);
+  padding: 100px 20px;
+  border-radius: 30px;
+  box-shadow: 0 8px 30px rgba(255, 64, 129, 0.4);
+  overflow: hidden;
+}
+
+.love-ending h1 {
+  font-size: 60px;
+  color: #ff4081;
+  text-shadow: 2px 2px #fff;
+  margin-bottom: 20px;
+  font-family: 'Dancing Script', cursive;
+}
+
+.love-ending p {
+  font-size: 24px;
+  color: #550032;
+  font-weight: bold;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Ana səhifə -->
+  <div class="container" id="page1">
+    <h1>Nərminimə Sonsuz Sevgi ilə 💖</h1>
+    <p>Bugün bizim 4 ayımız tamam oldu... və mən səni ilk gündən daha çox sevirəm. 💫</p>
+    <button onclick="checkCodeAndProceed()">CÜCEM bidene bura vuurr 🌟</button>
+<p style="font-size:14px; color:#ff4081; margin-top:5px; font-style: italic;">
+  İpucu: Sevgili oldugumuz tarix 😉
+</p>
+
+<script>
+  function checkCodeAndProceed() {
+    const secretCode = '0809';
+    const userCode = prompt('Zəhmət olmasa, kodu daxil et:');
+    if (userCode === null) return;
+    if (userCode.trim() === secretCode) {
+      showPage('page2');
+    } else {
+      alert('Kod səhvdir, yenidən cəhd et!');
+    }
+  }
+
+  function showPage(id) {
+    const pages = ['page1', 'page2', 'page3', 'page4', 'page5', 'page6'];
+    pages.forEach((p) => {
+      document.getElementById(p).classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    // İstəsən burada əlavə funksiyalar da çağıra bilərsən
+  }
+</script>
+  </div>
+
+  <!-- Musiqi səhifəsi -->
+  <div class="container hidden" id="page2">
+    <h2>Sevgili olduğumuz tarix: <span>08.09.2025</span></h2>
+    <p>Bu günlə o gün arasında <span id="daysCount"></span>gün keçib 🥹</p>
+
+    <div class="audio-player">
+      <p>🎵 Sevgimizin mahnısı: <strong>BornToDie</strong></p>
+      <audio controls>
+        <source src="borntodie.mp3" type="audio/mpeg" />
+        Brauzeriniz musiqi oxuya bilmir 😢
+      </audio>
+    </div>
+
+    <button onclick="showPage('page3')">Burada vur 💌</button>
+  </div>
+
+  <!-- Xəritə səhifəsi -->
+  <div class="container hidden" id="page3">
+    <h2>Tanış olduğumuz yer</h2>
+
+    <div id="map"><iframe width="100%"
+  height="400"
+  style="border:0"
+  loading="lazy"
+  allowfullscreen
+  src="https://www.google.com/maps?q=Deniz+Mall+Baku&z=16&output=embed">
+   </iframe></div>
+    
+    <button onclick="showPage('page4')">Bidene burada vur 💌</button>
+  </div>
+
+  <!-- Foto qalereya səhifəsi -->
+  <div class="container hidden" id="page4">
+    <h2>📸 Xatirələrimiz</h2>
+    <div class="gallery">
+      <div class="photo">
+        <img src="cucem1.jpg" alt="cucem1" />
+        <div class="caption">"O baxışda bütün dünyam var — sənin sevginin aynası. 🤍"</div>
+      </div>
+      <div class="photo">
+        <img src="cucem2.jpg" alt="cucem2" />
+        <div class="caption">"Hər baxışın qəlbimdə əbədi iz qoyur. 🤍"</div>
+      </div>
+      <div class="photo">
+        <img src="cucem3.jpg" alt="cucem3" />
+        <div class="caption">Ən sevdiyim baxışın 🤍</div>
+      </div>
+    </div>
+    <button onclick="showPage('page5')">Az qalıb burada vur 💌</button>
+  </div>
+
+  <!-- Xatirə dəftəri və mesaj qutusu -->
+  <div class="container hidden" id="page5">
+    <h2>Xatirə Dəftəri & Mesajlarım</h2>
+    <div class="notebook">
+      <p>Canım sevgilimm, sən mənim həyatımın ən gözəl anısan. Hər günüm səninlə daha parlaq və mənalıdır. ❤️</p>
+      <p>Səninlə birlikdə keçirdiyim hər anı unutmuram, gələcəyimiz üçün ən gözəl xatirələri yaratmaq istəyirəm.</p>
+    </div>
+
+    <div class="message-box">
+      <textarea id="msgInput" placeholder="Buraya ürəkdən sözlərini yaz..."></textarea><br />
+      <button onclick="addMessage()">Mesajı Göndər</button>
+      <div class="messages-list" id="messagesList"></div>
+    </div>
+    <button onclick="showPage('page6')">Sonuncu toxunuş 💖</button>
+  </div>
+
+<!-- Sevgi ilə bitən son səhifə -->
+<div class="container hidden" id="page6">
+  <div class="love-ending">
+    <h1>Nicat 🤍 Nərmin</h1>
+    <p>Bu sevgi sonsuza qədər davam edəcək... 💫</p>
+  </div>
+</div>
+
+  <script>
+    // Səhifələr arası keçid funksiyası
+    function showPage(id) {
+      const pages = ['page1', 'page2', 'page3', 'page4', 'page5',];
+      pages.forEach((p) => {
+        document.getElementById(p).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+
+      if (id === 'page2') {
+        const startDate = new Date('2025-09-08');
+        const today = new Date();
+        const diffTime = Math.abs(today - startDate);
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById('daysCount').textContent = diffDays;
+      }
+    }
+
+    // Mesaj əlavə etmə funksiyası
+    function addMessage() {
+      const input = document.getElementById('msgInput');
+      const text = input.value.trim();
+      if (text === '') {
+        alert('Zəhmət olmasa, mesajınızı yazın.');
+        return;
+      }
+      const list = document.getElementById('messagesList');
+      const div = document.createElement('div');
+      div.className = 'message-item';
+      div.textContent = text;
+      list.appendChild(div);
+      input.value = '';
+    }
+
+    // Ürək yağışı animasiyası
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (12 + Math.random() * 24) + 'px';
+      heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+      heart.textContent = '❤️';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // Google Maps API ilə xəritə
+    function initMap() {
+      const location = { lat: 40.3557899, lng: 49.8319636}; 
+      const map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 16,
+        center: location,
+        disableDefaultUI: true,
+        styles: [
+          {
+            featureType: 'poi',
+            elementType: 'labels',
+            stylers: [{ visibility: 'off' }],
+          },
+        ],
+      });
+      new google.maps.Marker({
+        position: location,
+        map: map,
+        title: 'Bizim Tanışlıq Yerimiz - Dəniz MALL',
+      });
+    }
+
+    // Google Maps scriptini yükləmək üçün callback
+    window.initMap = initMap;
+
+    // İlk səhifəni göstər
+    showPage('page1');
+  </script>
+
+ 
+    
+
+
+  </script>
+</body>
+</html>
